@@ -51,7 +51,12 @@ export function useTaskListActions(scope: string) {
       }
     },
     onSuccess: async (result, command) => {
-      if (command.kind === "run" && result) {
+      if (
+        command.kind === "run" &&
+        result &&
+        "workflowInstanceId" in result &&
+        typeof result.workflowInstanceId === "number"
+      ) {
         setSubmittedByTask((previous) => ({
           ...previous,
           [command.task.id]: result.workflowInstanceId,

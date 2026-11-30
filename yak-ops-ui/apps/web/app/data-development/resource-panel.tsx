@@ -277,12 +277,14 @@ export function DataDevelopmentResourcePanel({ width }: { width: number }) {
     activeTab && (activeTab.kind === "workflow" || activeTab.kind === "task")
       ? activeTab.workflowCode
       : undefined;
-  const activeWorkflow =
+  const activeWorkflowTab =
     activeWorkflowCode === undefined
       ? undefined
       : tabs.find(
           (tab) => tab.kind === "workflow" && tab.workflowCode === activeWorkflowCode,
-        )?.workflow;
+        );
+  const activeWorkflow =
+    activeWorkflowTab?.kind === "workflow" ? activeWorkflowTab.workflow : undefined;
   const focusedWorkflow = requestedWorkflow ?? activeWorkflow;
 
   useEffect(() => {
